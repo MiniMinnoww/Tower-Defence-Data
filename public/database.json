@@ -238,15 +238,28 @@
                     "children": [
                         {
                             "id": 1,
-                            "nodeName": "Fast Draw (not made)",
-                            "description": null,
-                            "cost": 0,
-                            "upgrades": [],
+                            "nodeName": "Fast Draw",
+                            "description": "1.3x Draw Speed",
+                            "cost": 1,
+                            "upgrades": [
+                                {
+                                    "type": "SetStatUpgrade",
+                                    "data": {
+                                        "upgradeableField": {
+                                            "qualifiedName": "Content.Towers.Archer.Scripts.State.ArcherShootingState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                            "fieldName": "drawSpeedMultiplier",
+                                            "baseTypeName": "GenericState.GenericBaseState`1[[Towers.FirstPersonTowers.States.FirstPersonTowerBaseState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                            "attributeName": "Upgrades.Upgradeable, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                        },
+                                        "value": 1.3
+                                    }
+                                }
+                            ],
                             "children": [
                                 {
                                     "id": 2,
-                                    "nodeName": "Hurtful tip :(",
-                                    "description": "Makes the arrow do extra damage... interesting ik",
+                                    "nodeName": "Extra Damage",
+                                    "description": "5 extra damage",
                                     "cost": 50,
                                     "upgrades": [
                                         {
@@ -278,6 +291,7 @@
                                                                 "startLag": 0,
                                                                 "endLag": 0,
                                                                 "baseCooldownTime": 0,
+                                                                "maxCooldownCharges": 1,
                                                                 "cooldownIcon": {
                                                                     "fileID": 0
                                                                 },
@@ -289,7 +303,8 @@
                                                                     },
                                                                     "radius": 0,
                                                                     "maxDamage": 0,
-                                                                    "speed": 0
+                                                                    "speed": 0,
+                                                                    "maxHitstun": 0
                                                                 }
                                                             }
                                                         }
@@ -299,62 +314,93 @@
                                             "children": [
                                                 {
                                                     "id": 4,
-                                                    "nodeName": "Faster Reload (not made)",
+                                                    "nodeName": "Pierce",
                                                     "description": null,
                                                     "cost": 0,
-                                                    "upgrades": [],
+                                                    "upgrades": [
+                                                        {
+                                                            "type": "AddStatUpgrade",
+                                                            "data": {
+                                                                "upgradeableField": {
+                                                                    "qualifiedName": "Content.Towers.Archer.Scripts.State.ArcherShootingState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                                                    "fieldName": "pierce",
+                                                                    "baseTypeName": "GenericState.GenericBaseState`1[[Towers.FirstPersonTowers.States.FirstPersonTowerBaseState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                                                    "attributeName": "Upgrades.Upgradeable, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                                                },
+                                                                "add": 2
+                                                            }
+                                                        }
+                                                    ],
                                                     "children": [
                                                         {
                                                             "id": 5,
-                                                            "nodeName": "Piercing Tip?",
-                                                            "description": "Lets the arrow hit 3 enemies in a row instead of just 1!",
+                                                            "nodeName": "Grapple Arrow",
+                                                            "description": "Grrrr-apple",
                                                             "cost": 100,
                                                             "upgrades": [
                                                                 {
-                                                                    "type": "SetStatUpgrade",
+                                                                    "type": "GiveSpecialUpgrade",
                                                                     "data": {
-                                                                        "upgradeableField": {
-                                                                            "qualifiedName": "Content.Towers.Archer.Scripts.State.ArcherShootingState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
-                                                                            "fieldName": "pierce",
-                                                                            "baseTypeName": "GenericState.GenericBaseState`1[[Towers.FirstPersonTowers.States.FirstPersonTowerBaseState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
-                                                                            "attributeName": "Upgrades.Upgradeable, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
-                                                                        },
-                                                                        "value": 3
+                                                                        "targetType": {
+                                                                            "type": "ArcherGrappleArrowState",
+                                                                            "data": {
+                                                                                "startLag": 0,
+                                                                                "endLag": 0,
+                                                                                "baseCooldownTime": 0,
+                                                                                "maxCooldownCharges": 1,
+                                                                                "cooldownIcon": {
+                                                                                    "fileID": 0
+                                                                                }
+                                                                            }
+                                                                        }
                                                                     }
                                                                 }
                                                             ],
                                                             "children": [
                                                                 {
                                                                     "id": 6,
-                                                                    "nodeName": null,
+                                                                    "nodeName": "Weakspot Wanker",
                                                                     "description": null,
                                                                     "cost": 0,
                                                                     "upgrades": [],
                                                                     "children": [
                                                                         {
                                                                             "id": 7,
-                                                                            "nodeName": null,
+                                                                            "nodeName": "Slow Mow Bow",
                                                                             "description": null,
                                                                             "cost": 0,
-                                                                            "upgrades": [],
+                                                                            "upgrades": [
+                                                                                {
+                                                                                    "type": "SetBooleanUpgrade",
+                                                                                    "data": {
+                                                                                        "upgradeableField": {
+                                                                                            "qualifiedName": "Content.Towers.Archer.Scripts.State.ArcherShootingState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                                                                            "fieldName": "slowMowBow",
+                                                                                            "baseTypeName": "GenericState.GenericBaseState`1[[Towers.FirstPersonTowers.States.FirstPersonTowerBaseState, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                                                                            "attributeName": "Upgrades.Upgradeable, Scripts, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                                                                        },
+                                                                                        "value": 1
+                                                                                    }
+                                                                                }
+                                                                            ],
                                                                             "children": [
                                                                                 {
                                                                                     "id": 8,
-                                                                                    "nodeName": null,
+                                                                                    "nodeName": "Robin Hook",
                                                                                     "description": null,
                                                                                     "cost": 0,
                                                                                     "upgrades": [],
                                                                                     "children": [
                                                                                         {
                                                                                             "id": 9,
-                                                                                            "nodeName": null,
+                                                                                            "nodeName": "Nothing",
                                                                                             "description": null,
                                                                                             "cost": 0,
                                                                                             "upgrades": [],
                                                                                             "children": [
                                                                                                 {
                                                                                                     "id": 10,
-                                                                                                    "nodeName": null,
+                                                                                                    "nodeName": "Nothing",
                                                                                                     "description": null,
                                                                                                     "cost": 0,
                                                                                                     "upgrades": [],
@@ -372,42 +418,42 @@
                                                         },
                                                         {
                                                             "id": 11,
-                                                            "nodeName": null,
-                                                            "description": null,
+                                                            "nodeName": "Hologram",
+                                                            "description": "Places 'another you' that doesn't move, shoots when/where you shoot and equips explosive arrows when you do. Shooting the hologram destroys it and creates a big explosion that stuns enemies. Otherwise, the hologram automatically despawns after X seconds.",
                                                             "cost": 0,
                                                             "upgrades": [],
                                                             "children": [
                                                                 {
                                                                     "id": 12,
-                                                                    "nodeName": null,
+                                                                    "nodeName": "Nothing",
                                                                     "description": null,
                                                                     "cost": 0,
                                                                     "upgrades": [],
                                                                     "children": [
                                                                         {
                                                                             "id": 13,
-                                                                            "nodeName": null,
+                                                                            "nodeName": "Far away hologram",
                                                                             "description": null,
                                                                             "cost": 0,
                                                                             "upgrades": [],
                                                                             "children": [
                                                                                 {
                                                                                     "id": 14,
-                                                                                    "nodeName": null,
+                                                                                    "nodeName": "Nothing",
                                                                                     "description": null,
                                                                                     "cost": 0,
                                                                                     "upgrades": [],
                                                                                     "children": [
                                                                                         {
                                                                                             "id": 15,
-                                                                                            "nodeName": null,
+                                                                                            "nodeName": "Enhanced Arrow Fusion",
                                                                                             "description": null,
                                                                                             "cost": 0,
                                                                                             "upgrades": [],
                                                                                             "children": [
                                                                                                 {
                                                                                                     "id": 16,
-                                                                                                    "nodeName": null,
+                                                                                                    "nodeName": "Double hologram",
                                                                                                     "description": null,
                                                                                                     "cost": 0,
                                                                                                     "upgrades": [],
